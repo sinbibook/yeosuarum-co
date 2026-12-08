@@ -1,0 +1,163 @@
+<div id="footer" class="footer">
+  <div class="foot_inner inner">
+    <!-- 4칸 table-cell(25%씩). 원본 순서: 로고 / map. / tel.+licence. / 메뉴 -->
+
+    <!-- data-* 속성 : data-footer-rural-stay-mark-wrap (customFields.footer.ruralStayMarks 또는 기존 ruralStayMark 가 있을 때만 노출, 기본 숨김)
+         data-footer-rural-stay-mark : 농어촌민박사업자 이미지 (표시마크 + 신고번호, alt = description)
+         PC(1281px~) 는 로고 칸 안 로고 아래(is_in_logo), 1280px 이하는 로고 줄 아래 한 줄(is_row).
+         ⚠️ PC 의 .foot_inner 는 display:table 이라 칸 사이에 블록을 두면 다섯째 칸이 된다 →
+            PC 용은 칸 밖이 아니라 .ft_logo 칸 "안"에 둔다. 둘 다 같은 data-* 로 매핑하고 CSS 가 폭에 따라 하나만 보인다. -->
+
+    <!-- 로고 칸. 헤더와 같은 3단 폴백(이미지 → 숙소명 → placeholder).
+         ⚠️ .ft_logo img 는 absolute 센터 정렬이다. 텍스트 폴백도 같은 자리에 와야
+            칸이 비어 보이지 않으므로 .logo_text 에도 같은 정렬을 준다. -->
+    <div class="box ft_logo">
+      <a href="./index.html">
+        <img src="data:," alt="" data-logo-image />
+        <span class="logo_text tpl-slot" data-property-name-en></span>
+        <span class="logo_sub" data-property-name></span>
+      </a>
+      <div
+        class="ft_rural_stay_mark_wrap is_in_logo"
+        data-footer-rural-stay-mark-wrap
+        style="display: none"
+      >
+        <img
+          class="ft_rural_stay_mark"
+          src="data:,"
+          alt="농어촌민박사업자"
+          data-footer-rural-stay-mark
+        />
+        <img
+          class="ft_rural_stay_mark"
+          src="data:,"
+          alt="농어촌민박사업자"
+          data-footer-rural-stay-mark
+        />
+        <img
+          class="ft_rural_stay_mark"
+          src="data:,"
+          alt="농어촌민박사업자"
+          data-footer-rural-stay-mark
+        />
+      </div>
+    </div>
+
+    <!-- 농어촌민박사업자 이미지 줄 (1280px 이하용). 로고 줄과 map./tel. 줄 사이에 온다.
+         PC 용은 .ft_logo 칸 안의 같은 블록이다 — 둘 다 같은 data-* 로 매핑하고 CSS 가 폭에 따라 하나만 보인다. -->
+    <div
+      class="ft_rural_stay_mark_wrap is_row"
+      data-footer-rural-stay-mark-wrap
+      style="display: none"
+    >
+      <img
+        class="ft_rural_stay_mark"
+        src="data:,"
+        alt="농어촌민박사업자"
+        data-footer-rural-stay-mark
+      />
+      <img
+        class="ft_rural_stay_mark"
+        src="data:,"
+        alt="농어촌민박사업자"
+        data-footer-rural-stay-mark
+      />
+      <img
+        class="ft_rural_stay_mark"
+        src="data:,"
+        alt="농어촌민박사업자"
+        data-footer-rural-stay-mark
+      />
+    </div>
+
+    <!-- 원본처럼 bank. / map. 두 줄이다. 원본도 bank. 값은 비어 있다(<dd><strong></strong></dd>).
+         손님용 계좌 데이터 칸이 없어(contractInfo.bankName 은 계약 정산용) 값은 비워 두고,
+         빈 dd 도 한 줄 높이를 잡아(.ft_bank) 옆 칸과 bank.↔tel. / map.↔licence. 높이를 맞춘다. -->
+    <dl class="box ft_info">
+      <dt>bank.</dt>
+      <dd class="ft_bank"></dd>
+      <dt>map.</dt>
+      <dd data-footer-row><span class="tpl-slot" data-footer-address></span></dd>
+    </dl>
+
+    <dl class="box ft_info">
+      <dt>tel.</dt>
+      <!-- prettier-ignore -->
+      <dd data-footer-row><a class="tpl-slot" href="tel:" data-footer-phone-link><span data-footer-phone></span></a></dd>
+
+      <!-- ⚠️ 원본은 `사업자 : 000 / 상호명 : 000<br>대표자 : 000` 을 dd 하나에 몰아
+           넣어 칸 폭(25%)에서 제멋대로 접힌다. 세 줄을 각각 dd 로 분리했다.
+           값이 없는 줄은 매퍼가 [data-footer-row] 단위로 숨긴다. -->
+      <dt>licence.</dt>
+      <dd data-footer-row>
+        사업자번호 :
+        <span class="tpl-slot" data-footer-business-number></span>
+      </dd>
+      <dd data-footer-row>
+        상호명 :
+        <span class="tpl-slot" data-footer-business-name></span>
+      </dd>
+      <dd data-footer-row>
+        대표자 :
+        <span class="tpl-slot" data-footer-representative></span>
+      </dd>
+    </dl>
+
+    <ul class="box ft_menu">
+      <li><a href="./main.html" class="tpl-slot" data-property-name></a></li>
+      <li><a href="./layout-map.html" data-rooms-link>객실보기</a></li>
+      <li data-special-menu><a href="./facility.html">특별함</a></li>
+      <li data-travel-menu>
+        <a href="./nearby-attractions.html" class="tpl-slot" data-travel-label>여행지</a>
+      </li>
+      <li><a href="./reservation.html">이용안내</a></li>
+      <li><a href="#!" target="_blank" data-booking-link>예약하기</a></li>
+    </ul>
+  </div>
+
+  <div class="ft_btm">
+    <ul>
+      <li>DESIGN BY TRIP ELEVEN</li>
+      <li>
+        <a href="http://trip11.kr/" target="_blank" data-copyright="COPYRIGHT©{provider}. ALL RIGHTS RESERVED.">
+          COPYRIGHT©(주)트립일레븐. ALL RIGHTS RESERVED.
+        </a>
+      </li>
+      <li>
+        <a href="http://design.trip11.net/privacy/privacy_policy.html" target="_blank">
+          개인정보처리방침
+        </a>
+      </li>
+      <li data-calendar-wrap style="display: none"><a href="#" target="_blank" rel="noopener noreferrer" data-calendar-link>실시간 달력</a></li>
+      <li data-ybs-wrap>
+        <a class="tpl-slot" href="#!" target="_blank" data-ybs-button>야놀자 YBS</a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- 스크롤 버튼. 원본은 화면 하단 중앙 고정이고 `.on` 이면 위 화살표로 뒤집힌다.
+     화살표는 이미지가 아니라 CSS border 로 그린다. -->
+<div class="scroll_btn">
+  <a href="#" class="scroll_btm">아래 스크롤</a>
+  <a href="#" class="scroll_top">위 스크롤</a>
+</div>
+
+<!-- 우측 하단 플로팅 버튼 2개. 원본은 상담하기(아래) + 실시간예약(위) 순으로 쌓인다.
+     실시간예약은 `for_m` 이라 모바일에서만 뜨고, 상담하기는 전 화면폭에서 뜬다. -->
+
+<!-- data-* 속성 : data-consult-button (property.tripPropertyId / 없으면 wrap 째 숨김)
+     상담 URL 은 `https://www.bookingplay.co.kr/api/cti_eicn/kakao_happy_talk?tid={tripPropertyId}`.
+     값은 **Trip 숙소 ID** 이고 카카오 계정 ID 가 아니다. `ybsId`/`realtimeBookingId` 에서
+     유도할 수 없는 독립 식별자다 — hillstay(tid 4657 / ypIdx 71659) vs milagro(tid 5042 / ypIdx 27861). -->
+<div id="talk_custom_button" data-consult-wrap>
+  <a title="상담하기" href="#!" target="_blank" data-consult-button>
+    <img src="images/common/consult.png" alt="상담하기" />
+  </a>
+</div>
+
+<div class="ft_btn_reserve for_m on">
+  <a title="예약하기" href="#!" target="_blank" data-booking-link>
+    <img src="images/common/talk.png" alt="예약하기" />
+  </a>
+</div>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>여수 아름 오션뷰 독채 펜션 - 오시는길</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="여수 아름 오션뷰 독채 펜션 - 오시는길" />
+  <meta property="og:description" content="아름다운 노을을 오션뷰로 즐길 수 있는 여수 아름 펜션입니다. 테라스에서 바베큐를 즐기고 인피니티풀에서 피로를 풀어보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/04/28/BrRq6Vh3kjlG.jpg" />
+  <meta property="og:url" content="https://yeosuarum.co.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="여수 아름 오션뷰 독채 펜션 - 오시는길" />
+  <meta name="twitter:description" content="아름다운 노을을 오션뷰로 즐길 수 있는 여수 아름 펜션입니다. 테라스에서 바베큐를 즐기고 인피니티풀에서 피로를 풀어보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/04/28/BrRq6Vh3kjlG.jpg" />
+  <meta name="naver-site-verification" content="9828a8a24f390a33bb289e141814d53d61cbdea8" />
+  <meta name="google-site-verification" content="xR8hp2BzJThM-3Vv6y6NO5Gl6APMXfT-LNHevBT-DVk" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <!-- ⚠️ **원본에 대응 페이지가 없다.** hillstay / milagro 어느 쪽에도 오시는길·지도
+             페이지가 없고(`traffic.html` / `map.html` / `location.html` 모두 404),
+             ABOUT 메뉴에 서브도 없다. 주소는 헤더 aside 와 푸터에 텍스트로만 나온다.
+             우리 템플릿은 오시는길 페이지가 필수라, 이 스킨의 다른 서브 페이지
+             어휘(`travel.html` 히어로 + `reservation.html` 의 `.info_box`)로 조립했다. -->
+        <section id="content" class="sub1_2 sub_location">
+          <!-- ── 서브 히어로 ─────────────────────────────────
+               원본 서브 페이지(`travel.html`)의 히어로 그대로다 — 풀높이 `.visual` 에
+               사진 한 장, 가운데 한 줄. 화살표도 페이지네이션도 없다.
+               ⚠️ `.sub_visual`(500px 단일 배경)이 아니다. 그 클래스는 이 원본 CSS 에
+                  미디어쿼리 잔해만 남아 있고 어느 페이지도 쓰지 않는다. -->
+          <div class="main_visual visual">
+            <div class="visual_box">
+              <div class="visual_txt">
+                <p class="txt_move" data-directions-hero-title></p>
+              </div>
+              <div class="swiper-container">
+                <div class="swiper-wrapper" data-directions-hero-slides></div>
+              </div>
+            </div>
+          </div>
+          <!--// main_visual -->
+
+          <div class="sub_cont inner">
+            <!-- 원본 서브 타이틀은 `영문 라벨 + 한글 제목` 두 줄이다 (travel: TOUR) -->
+            <div class="title_box">
+              <p class="txt_move">LOCATION</p>
+              <h3 data-directions-title></h3>
+            </div>
+
+            <!-- ── 지도 ──────────────────────────────────────
+                 원본에 지도가 아예 없어 참고할 마크업이 없다.
+                 `property.latitude/longitude` 로 그리는 Kakao Maps SDK 를 쓴다. -->
+            <div class="map_wrap">
+              <div class="map" id="kakao-map" data-directions-map></div>
+              <p class="map_address" data-directions-address></p>
+            </div>
+
+            <!-- ── 교통 안내 ─────────────────────────────────
+                 원본 `reservation.html` 의 `.info_box`(dl 2단 배치)를 그대로 쓴다.
+                 `자가용 이용시` 는 property.address 로, 뒤 쌍은 notice 블록이 채운다. -->
+            <div class="info_box" data-directions-info></div>
+          </div>
+          <!--// sub_cont -->
+        </section>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/kakao-maps-sdk.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/directions-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/directions.js"></script>
+  </body>
+</html>

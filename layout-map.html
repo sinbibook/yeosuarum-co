@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>여수 아름 오션뷰 독채 펜션</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="여수 아름 오션뷰 독채 펜션" />
+  <meta property="og:description" content="아름다운 노을을 오션뷰로 즐길 수 있는 여수 아름 펜션입니다. 테라스에서 바베큐를 즐기고 인피니티풀에서 피로를 풀어보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/04/28/BrRq6Vh3kjlG.jpg" />
+  <meta property="og:url" content="https://yeosuarum.co.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="여수 아름 오션뷰 독채 펜션" />
+  <meta name="twitter:description" content="아름다운 노을을 오션뷰로 즐길 수 있는 여수 아름 펜션입니다. 테라스에서 바베큐를 즐기고 인피니티풀에서 피로를 풀어보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/04/28/BrRq6Vh3kjlG.jpg" />
+  <meta name="naver-site-verification" content="9828a8a24f390a33bb289e141814d53d61cbdea8" />
+  <meta name="google-site-verification" content="xR8hp2BzJThM-3Vv6y6NO5Gl6APMXfT-LNHevBT-DVk" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <!-- 원본 `room.html` 의 **목록** 화면이다. 원본 클래스 `sub2_1 sub_room` 을 그대로 쓴다.
+             원본에는 객실 상세도 같은 `room.html` 이 처리하지만(`?room_id=`), 우리 템플릿은
+             목록을 `layout-map.html`, 상세를 `room.html` 로 나눈다. -->
+        <section id="content" class="sub2_1 sub_room">
+          <!-- ── 서브 히어로 ─────────────────────────────────
+               원본은 객실 사진 2장이 도는 풀높이 `.visual` 이다.
+               ⚠️ `.sub_visual`(500px 단일 배경)이 아니다. -->
+          <div class="main_visual visual">
+            <div class="visual_box">
+              <div class="visual_txt">
+                <p class="txt_move" data-layoutmap-hero-title></p>
+              </div>
+              <div class="swiper-container">
+                <div class="swiper-wrapper" data-layoutmap-hero-slides></div>
+              </div>
+            </div>
+          </div>
+          <!--// main_visual -->
+
+          <div class="sub_cont">
+            <!-- ── 객실 목록 ─────────────────────────────────
+                 마크업은 index 의 `.main_room` 과 **완전히 같다**. 원본은 CSS 로만
+                 모양을 바꾼다 — `.sub2_1` 아래에서
+
+                   · `.title_box` 는 숨기고 `.for_sub` 만 보인다 (index 와 정반대다)
+                   · `.swiper-wrapper {display:block}` 으로 스와이퍼를 죽이고
+                     슬라이드를 `width:calc(50% - 7px)` float 2열 그리드로 만든다
+                   · `.over_box`(호버 오버레이)를 숨기고, `.txt_box` 를 사진 위
+                     우측 하단에 흰 글씨로 얹는다. `.txt`(객실명)와 `.tag`(구조)를 함께 표시한다
+                   · 스크롤바도 숨긴다
+
+                 ⚠️ **이 페이지에서는 Swiper 를 초기화하지 않는다.** 원본 custom.js 도
+                    `#content.sub2_1` 이면 슬라이더를 만들지 않고 인라인 스타일만 지운다. -->
+            <div class="main_room">
+              <div class="title_box inner">
+                <p class="txt_move2">FOR</p>
+                <h3 data-layoutmap-room-title></h3>
+              </div>
+              <div class="title_box inner for_sub">
+                <p class="txt_move2">ROOM PREVIEW</p>
+                <h3 data-layoutmap-room-description></h3>
+              </div>
+              <div class="room_list">
+                <div class="swiper-container">
+                  <div class="swiper-wrapper" data-layoutmap-room-slides></div>
+                </div>
+                <div class="swiper-scrollbar"></div>
+              </div>
+            </div>
+          </div>
+          <!--// sub_cont -->
+
+          <!-- ── 배치도 ────────────────────────────────────
+               원본은 `<img src="room/layout.webp">` 한 장이다. 숙소에 따라 동·층별로
+               여러 장을 올릴 수 있어 매퍼가 순서대로 세로로 쌓는다.
+               ⚠️ 원본 CSS 에 `.sub_cont2` / `.wide_img` 규칙이 **한 줄도 없다.**
+                  `.inner` 의 좌우 50px 여백과 `reset.css` 의 `img{max-width:100%}` 만으로
+                  선다. 여백을 새로 만들지 않았다. -->
+          <div class="sub_cont2">
+            <div class="title_box inner for_sub">
+              <p class="txt_move2">PREVIEW</p>
+              <h3 data-layoutmap-layout-title></h3>
+            </div>
+            <div class="wide_img inner" data-layoutmap-images></div>
+          </div>
+          <!--// sub_cont2 -->
+        </section>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/layout-map-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/layout-map.js"></script>
+  </body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>여수 아름 오션뷰 독채 펜션 - 홈</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="여수 아름 오션뷰 독채 펜션 - 홈" />
+  <meta property="og:description" content="아름다운 노을을 오션뷰로 즐길 수 있는 여수 아름 펜션입니다. 테라스에서 바베큐를 즐기고 인피니티풀에서 피로를 풀어보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/04/28/BrRq6Vh3kjlG.jpg" />
+  <meta property="og:url" content="https://yeosuarum.co.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="여수 아름 오션뷰 독채 펜션 - 홈" />
+  <meta name="twitter:description" content="아름다운 노을을 오션뷰로 즐길 수 있는 여수 아름 펜션입니다. 테라스에서 바베큐를 즐기고 인피니티풀에서 피로를 풀어보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/04/28/BrRq6Vh3kjlG.jpg" />
+  <meta name="naver-site-verification" content="9828a8a24f390a33bb289e141814d53d61cbdea8" />
+  <meta name="google-site-verification" content="xR8hp2BzJThM-3Vv6y6NO5Gl6APMXfT-LNHevBT-DVk" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <section id="content" class="main">
+          <!-- ── 인트로 영상 밴드 ────────────────────────────
+               원본(elpis36.kr)은 히어로(.visual) **위**에 `<video autoplay muted playsinline>` 한 장을
+               통째로 얹는다. `.vimeoWrap` 에는 원본 CSS 규칙이 없어 `<video width="100%">` 가
+               그대로 문서 흐름에 놓이는 밴드다 (template-G 와 같은 구조).
+               ⚠️ 템플릿이 안 쓰던 `signature` 블록의 videos/mediaType 만 쓴다.
+               ⚠️ `mediaType` 이 'video' 일 때만 노출한다. 영상 없는 숙소가 정상이라 기본은 숨김. -->
+          <!-- data-* : data-index-hero-video-wrap / -video (signature.videos[0], mediaType==='video') -->
+          <div class="vimeoWrap" data-index-hero-video-wrap style="display: none">
+            <video
+              data-index-hero-video
+              width="100%"
+              controls
+              autoplay
+              muted
+              playsinline
+              preload="none"
+            ></video>
+          </div>
+
+          <!-- ── 히어로 ──────────────────────────────────────
+               원본은 fade 전환 풀높이 슬라이더 + 가운데 한 줄 문구다.
+               ⚠️ .arw / .swiper-pagination 은 .swiper-container **안**에 둔다.
+                  원본 CSS 의 `#wrap .arw` 가 부모 기준 absolute 라 밖으로 빼면
+                  화살표가 화면 중앙이 아니라 섹션 밖으로 튄다. -->
+          <div class="main_visual visual">
+            <div class="visual_box">
+              <div class="visual_txt">
+                <p class="txt_move" data-index-hero-title></p>
+              </div>
+              <div class="swiper-container">
+                <div class="swiper-wrapper" data-index-hero-slides></div>
+                <div class="arw">
+                  <div class="swiper-button-prev"></div>
+                  <div class="swiper-button-next"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+          </div>
+          <!--// main_visual -->
+
+          <!-- ── 브랜드 문구 밴드 (상) ───────────────────────
+               원본은 히어로 직후 본문 없이 한 줄만 크게 깔리는 구간이다.
+               ⚠️ **히어로 설명**(`hero.description`)을 받는다. 폴백이 없어 비면 밴드째 사라진다.
+               ⚠️ 원본은 이 div 안에 .main_room 을 통째로 넣어 뒀지만(퍼블리싱 흔적)
+                  CSS 는 `.main_txt > .txt_move` 직계 자식만 보므로 형제로 분리했다. -->
+          <div class="main_txt section02">
+            <p class="txt_move" data-index-essence-title></p>
+          </div>
+          <!--// main_txt section02 -->
+
+          <!-- ── 객실 미리보기 ───────────────────────────────
+               title_box 2개가 연달아 온다. 원본 CSS 에서 `.for_sub` 는
+               display:none 이라 PC 에서는 첫 번째만 보인다. 둘 다 남겨 둔다
+               (모바일 분기에서 갈아끼울 자리다).
+
+               ⚠️ 화살표(.arw)가 없다. 이 슬라이더는 스크롤바(.swiper-scrollbar)로
+                  넘긴다 — 원본 sld_opt1 에 navigation 이 아예 없다. -->
+          <div class="main_room">
+            <div class="title_box inner">
+              <p class="txt_move2">FOR</p>
+              <h3 data-index-room-title></h3>
+            </div>
+            <div class="title_box inner for_sub">
+              <p class="txt_move2">ROOM PREVIEW</p>
+              <h3 data-index-room-description></h3>
+            </div>
+            <div class="room_list">
+              <div class="swiper-container">
+                <div class="swiper-wrapper" data-index-room-list></div>
+              </div>
+              <div class="swiper-scrollbar"></div>
+            </div>
+          </div>
+          <!--// main_room -->
+
+          <!-- ── main_insta ──────────────────────────────────
+               ⚠️ 원본은 제목 2줄이 전부다. 본문이 아예 없다.
+                  인스타 임베드도 아니다 — 두 사이트 HTML 어디에도 위젯
+                  스크립트(elfsight / powr / snapwidget …)가 없고, CSS 도
+                  `padding-top/bottom` 두 줄뿐이다. 만들다 만 구간이다.
+                  위아래 160px 여백 + 제목만 두는 것이 원본 그대로다.
+                  제목이 둘 다 비면 빈 320px 띠가 되므로 그때만 섹션째 숨긴다. -->
+          <div class="main_insta" data-index-gallery-section>
+            <div class="title_box inner">
+              <p data-index-gallery-label></p>
+              <h3 data-index-gallery-title></h3>
+            </div>
+          </div>
+          <!--// main_insta -->
+
+          <!-- ── 브랜드 문구 밴드 (하) ───────────────────────
+               ⚠️ 원본 CSS 의 `.main_insta + .main_txt {padding-bottom:150px}` 가
+                  붙어 있다. 두 블록 사이에 다른 요소를 끼우면 하단 여백이 죽는다. -->
+          <div class="main_txt section04">
+            <p class="txt_move" data-index-closing-title></p>
+          </div>
+          <!--// main_txt section04 -->
+        </section>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/index-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/index.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

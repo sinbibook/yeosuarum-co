@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>여수 아름 오션뷰 독채 펜션 - 객실안내</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="여수 아름 오션뷰 독채 펜션 - 객실안내" />
+  <meta property="og:description" content="아름다운 노을을 오션뷰로 즐길 수 있는 여수 아름 펜션입니다. 테라스에서 바베큐를 즐기고 인피니티풀에서 피로를 풀어보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/04/28/BrRq6Vh3kjlG.jpg" />
+  <meta property="og:url" content="https://yeosuarum.co.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="여수 아름 오션뷰 독채 펜션 - 객실안내" />
+  <meta name="twitter:description" content="아름다운 노을을 오션뷰로 즐길 수 있는 여수 아름 펜션입니다. 테라스에서 바베큐를 즐기고 인피니티풀에서 피로를 풀어보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/04/28/BrRq6Vh3kjlG.jpg" />
+  <meta name="naver-site-verification" content="9828a8a24f390a33bb289e141814d53d61cbdea8" />
+  <meta name="google-site-verification" content="xR8hp2BzJThM-3Vv6y6NO5Gl6APMXfT-LNHevBT-DVk" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <!-- 원본 `room.html?room_id=`(객실 상세).
+             원본 클래스 `sub2_2 sub_room sub_room_detail` 을 그대로 쓴다.
+             ⚠️ 원본에 서브 탭(`.sub_cate_wrap`)도, 객실 평면도 블록도 없다. -->
+        <section id="content" class="sub2_2 sub_room sub_room_detail">
+          <!-- ── 히어로 ──────────────────────────────────────
+               객실 사진이 도는 풀높이 슬라이더다. index 와 달리 **화살표와
+               페이지네이션이 둘 다 있다**(객실당 10장 이상이라 넘길 일이 많다).
+               문구는 `우리가 머무를 그 곳, {객실명}` — 목록 히어로 문구에 객실명을 잇는다. -->
+          <div class="main_visual visual">
+            <div class="visual_box">
+              <div class="visual_txt">
+                <p class="txt_move" data-room-hero-title></p>
+              </div>
+              <div class="swiper-container">
+                <div class="swiper-wrapper" data-room-hero-slides></div>
+                <div class="arw">
+                  <div class="swiper-button-prev"></div>
+                  <div class="swiper-button-next"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+          </div>
+          <!--// main_visual -->
+
+          <div class="sub_cont">
+            <!-- 제목은 `ROOMS` + `{객실명} {구조}` 한 줄이다 (원본이 둘을 공백으로 잇는다) -->
+            <div class="title_box inner">
+              <p class="txt_move" data-reveal="fade-up">ROOMS</p>
+              <h3 data-reveal="fade-up" data-room-heading></h3>
+            </div>
+
+            <div class="inner">
+              <p class="sub_txt txt_move" data-reveal="fade-up" data-room-lead></p>
+
+              <!-- ── 객실 사진 2칸 ────────────────────────────
+                   ⚠️ `width:calc(50% - 7px)` + `li + li {margin-left:14px}` 인 **2칸 전제** CSS 다.
+                      두 장을 못 채우면 매퍼가 <ul> 을 아예 만들지 않는다. -->
+              <ul class="room_bnr" data-room-bnr></ul>
+
+              <!-- ── 객실 정보 표 ──────────────────────────────
+                   ⚠️ `.table_box` 가 **두 겹**이다. 원본 그대로다(퍼블리싱 include 흔적으로
+                      보이지만 `padding-bottom:100px` 이 두 번 걸린 것이 실제 여백이다).
+                   ⚠️ PC/모바일 표를 따로 둔다. 열 구성이 달라(PC 5열 / 모바일 4열) 합칠 수 없고,
+                      `.for_pc` / `.for_m` 전역 유틸이 640px 에서 갈아끼운다. -->
+              <div class="table_box">
+                <p class="table_tit">Information</p>
+                <div class="table_box">
+                  <div class="price_table for_pc">
+                    <table cellspacing="0" cellpadding="0" class="table_default">
+                      <thead>
+                        <tr>
+                          <th style="width: 15%">객실명</th>
+                          <th style="width: 5%">기준</th>
+                          <th style="width: 5%">최대</th>
+                          <th style="width: 20%">유형</th>
+                          <th style="width: 20%">평형</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td data-room-name></td>
+                          <td data-room-base-occupancy></td>
+                          <td data-room-max-occupancy></td>
+                          <td data-room-structure></td>
+                          <td data-room-size></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <ul class="table_text" data-room-amenities></ul>
+                  </div>
+
+                  <!-- 모바일 표에는 thead 가 없다. 첫 줄이 라벨 행이고 평형 열이 빠진다 -->
+                  <div class="price_table for_m">
+                    <table cellspacing="0" cellpadding="0" class="table_default">
+                      <tbody>
+                        <tr>
+                          <td style="width: 40%">객실명</td>
+                          <td>기준</td>
+                          <td>최대</td>
+                          <td>유형</td>
+                        </tr>
+                        <tr>
+                          <td data-room-name></td>
+                          <td data-room-base-occupancy></td>
+                          <td data-room-max-occupancy></td>
+                          <td data-room-structure></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <ul class="table_text" data-room-amenities></ul>
+                  </div>
+
+                  <div class="btn_wrap">
+                    <a href="#!" class="btn_reserve" target="_blank" data-booking-link>예약하기</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ── 객실 평면도 ───────────────────────────────
+                   ⚠️ **원본에 없는 추가분이다.** 두 원본 어느 객실에도 평면도 블록이 없다.
+                      백오피스에 `floor_plan`(`floorplan` / `roomtype_floorplan` /
+                      `room_floorplan`) 카테고리 이미지가 **있을 때만** 노출한다.
+                      제목 없이 이미지 영역만 둔다 — 없으면 영역째 숨긴다.
+                   ⚠️ 객실당 **한 장**이다. 여러 장이 올라와도 첫 장만 쓴다.
+                   ⚠️ 일반 객실 사진으로 폴백하지 않는다. 평면도 자리에 인테리어
+                      사진이 들어가면 잘못된 정보다. -->
+              <div class="room_floor" data-room-floorplan>
+                <!-- ⚠️ `src` 를 비워 두면 안 된다(`src=""` 는 브라우저가 현재 페이지를
+                     다시 요청한다). 매퍼가 채우기 전까지 속성 자체를 두지 않는다. -->
+                <img alt="" data-room-floorplan-image />
+              </div>
+            </div>
+            <!--// inner -->
+
+            <!-- ── 객실 사진 와이드 슬라이더 ──────────────────
+                 about 페이지 하단과 **같은 클래스**(`.about_img_sld`)를 재사용한다.
+                 사진이 없으면 매퍼가 블록째 숨긴다. -->
+            <div class="about_img_sld" data-room-gallery>
+              <div class="swiper-container">
+                <div class="swiper-wrapper" data-room-gallery-slides></div>
+                <div class="arw">
+                  <div class="swiper-button-prev"></div>
+                  <div class="swiper-button-next"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── 객실 미리보기 ─────────────────────────────
+                 index 와 같은 카드 슬라이더다. layout-map 과 달리 여기서는
+                 `.sub2_1` 이 아니므로 **스와이퍼로 동작한다**(원본 custom.js 도
+                 `sub_room_detail` 이면 `sld_opt1` 으로 초기화한다). -->
+            <div class="main_room">
+              <div class="title_box inner">
+                <p class="txt_move2">FOR</p>
+                <h3 data-room-list-title></h3>
+              </div>
+              <div class="title_box inner for_sub">
+                <p class="txt_move2">ROOM PREVIEW</p>
+                <h3 data-room-list-description></h3>
+              </div>
+              <div class="room_list">
+                <div class="swiper-container">
+                  <div class="swiper-wrapper" data-room-list-slides></div>
+                </div>
+                <div class="swiper-scrollbar"></div>
+              </div>
+            </div>
+          </div>
+          <!--// sub_cont -->
+        </section>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/room-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/room.js"></script>
+  </body>
+</html>

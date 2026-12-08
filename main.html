@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>여수 아름 오션뷰 독채 펜션 - 숙소소개</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="여수 아름 오션뷰 독채 펜션 - 숙소소개" />
+  <meta property="og:description" content="아름다운 노을을 오션뷰로 즐길 수 있는 여수 아름 펜션입니다. 테라스에서 바베큐를 즐기고 인피니티풀에서 피로를 풀어보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/04/28/BrRq6Vh3kjlG.jpg" />
+  <meta property="og:url" content="https://yeosuarum.co.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="여수 아름 오션뷰 독채 펜션 - 숙소소개" />
+  <meta name="twitter:description" content="아름다운 노을을 오션뷰로 즐길 수 있는 여수 아름 펜션입니다. 테라스에서 바베큐를 즐기고 인피니티풀에서 피로를 풀어보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/04/28/BrRq6Vh3kjlG.jpg" />
+  <meta name="naver-site-verification" content="9828a8a24f390a33bb289e141814d53d61cbdea8" />
+  <meta name="google-site-verification" content="xR8hp2BzJThM-3Vv6y6NO5Gl6APMXfT-LNHevBT-DVk" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <!-- 원본 `about.html`(펜션소개) 한 페이지 그대로다.
+             hillstay / milagro 두 원본의 마크업이 완전히 같고 사진·본문·해시태그만 다르다.
+             원본에 서브 탭(`.sub_cate_wrap`)도, 별도 서브 비주얼도 없다 — `.sub_cont` 하나로 끝난다. -->
+        <section id="content" class="sub1_1 sub_about">
+          <div class="sub_cont">
+            <!-- ── 세로로 긴 창(窓) 슬라이더 ─────────────────
+                 오른쪽 67.3% 를 차지하는 세로 슬라이더(높이 150vh)다. fade 전환.
+                 `.bg` 는 그 위에 겹치는 흰 **창틀** PNG 로, 사진이 창밖 풍경처럼 보이게 한다.
+                 (`pointer-events:none` 이라 슬라이더 조작을 막지 않는다)
+                 ⚠️ 원본은 이 슬라이더에 화살표도 페이지네이션도 없다. autoplay 로만 넘어간다. -->
+            <div class="about_sld">
+              <div class="bg"></div>
+              <div class="swiper-container">
+                <div class="swiper-wrapper" data-main-hero-slides></div>
+              </div>
+            </div>
+
+            <!-- ── 세로쓰기 카피 ───────────────────────────
+                 `width:50px` 에 `word-break:break-word` 를 걸어 글자를 세로로 쌓는다.
+                 첫 줄만 <span>(작게), 나머지는 <p> 다. 매퍼가 줄 단위로 만든다.
+                 ⚠️ 문서 기준 absolute 다(위치를 잡아 주는 조상이 없다). 마크업 순서를
+                    바꾸거나 조상에 position 을 주면 위치가 통째로 틀어진다. -->
+            <div class="about_sld_txt" data-main-hero-title></div>
+
+            <!-- ── 소개 블록 ───────────────────────────────
+                 `about[]` 한 항목이 블록 하나다. 매퍼가 블록마다
+                   `.about_txt`(인사말 <p> + 해시태그 <em>)
+                   `.about_img_sld`(그 블록 사진들, 사진이 없으면 만들지 않는다)
+                 를 순서대로 찍는다.
+
+                 원본은 블록이 하나뿐이라 `.about_txt` + `.about_img_sld` 가 한 벌씩이지만,
+                 백오피스에서 블록을 더 넣으면 같은 벌이 그만큼 반복된다.
+
+                 ⚠️ `.about_txt` 는 `float:left` 이고 `.about_img_sld` 가 `clear:both` 로
+                    그 float 를 받는다. 두 요소의 순서를 바꾸면 레이아웃이 무너진다.
+                 ⚠️ 슬라이더가 여러 개가 되므로 매퍼가 블록마다
+                    `data-main-block="{n}"` 을 붙이고, `js/pages/main.js` 가 그 값으로
+                    각각 초기화한다(한 셀렉터로 잡으면 첫 번째만 살아난다). -->
+            <div data-main-about-blocks></div>
+          </div>
+        </section>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/main-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/main.js"></script>
+  </body>
+</html>

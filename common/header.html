@@ -1,0 +1,137 @@
+<header id="header" class="header">
+  <div class="hd_inner">
+    <!-- 원본은 로고가 한 장뿐이다(흰 로고 고정).
+         헤더가 히어로 위에 absolute 로 떠 있고 스크롤해도 반전되지 않는다.
+         J 처럼 .logo1/.logo2 2장을 겹치지 않는다.
+         템플릿은 로고 파일을 고정 저장하지 않으므로
+         이미지 → 숙소명 텍스트 → placeholder 3단 폴백으로 채운다. -->
+    <div class="logo">
+      <a href="./index.html" class="logo1">
+        <img src="data:," alt="" data-logo-image />
+        <span class="logo_text tpl-slot" data-property-name-en></span>
+        <span class="logo_sub" data-property-name></span>
+      </a>
+    </div>
+
+    <!-- ⚠️ .hd_right 는 position:fixed 다. 스크롤해도 화면 우상단에 붙어 있는다.
+         원본이 PC LNB 없이 햄버거 하나로만 메뉴를 여는 구조라 이 버튼이 상시 노출돼야 한다. -->
+    <div class="hd_right">
+      <a href="#" class="btn_menu" aria-label="메뉴 열기">
+        <img src="images/common/hd_ico_menu.png" alt="메뉴" />
+      </a>
+      <a href="#!" target="_blank" class="btn_reserve" data-booking-link aria-label="실시간예약">
+        <img src="images/common/hd_ico_reservation.png" alt="실시간예약" />
+      </a>
+      <!-- data-* 속성 : data-homepage-socialLinks-blog (homepage.socialLinks.blog)
+                       data-homepage-socialLinks-instagram (homepage.socialLinks.instagram)
+           원본(hillstay/milagro)에 주석으로 남아 있는 `.btn_insta` 자리 = 세로 아이콘 열의 예약 아래.
+           네이버 → 인스타 순으로 이어 붙인다(간격은 기존 `a + a` 18px). fixed 열이라 aside 위에도 그대로 보인다.
+           값이 없으면 숨김 — 매핑 전 깜빡임이 없도록 기본 숨김(.hidden-social-link) -->
+      <a
+        href="#!"
+        target="_blank"
+        rel="noopener"
+        class="btn_naver hidden-social-link"
+        aria-label="네이버"
+        data-homepage-socialLinks-blog
+      >
+        <img src="images/n_logo.png" alt="네이버" />
+      </a>
+      <a
+        href="#!"
+        target="_blank"
+        rel="noopener"
+        class="btn_insta hidden-social-link"
+        aria-label="인스타그램"
+        data-homepage-socialLinks-instagram
+      >
+        <img src="images/insta_logo.png" alt="인스타그램" />
+      </a>
+    </div>
+  </div>
+  <!--// hd_inner -->
+
+  <!-- ── 사이드 메뉴 ────────────────────────────────────────
+       원본은 PC/모바일 구분 없이 이 패널 하나만 쓴다(우측 640px 슬라이드인).
+       그래서 J 의 `#hd_lnb`(PC 상단 메뉴)는 통째로 가져오지 않았다.
+
+       ⚠️ 원본에는 닫기 버튼이 없다. `.hd_right`(position:fixed, z-index 99)가
+          패널(z-index 90) 위에 계속 떠 있어 같은 햄버거를 다시 누르면 닫힌다.
+
+       ⚠️ .depth_box 는 아코디언이 아니다. 원본 CSS 가 float:left 로 상시 펼쳐
+          둔다(`.aside .depth_box li {float:left}`). 클릭 토글을 붙이면 안 된다. -->
+  <div class="aside">
+    <div class="aisde_inner">
+      <div class="aside_box">
+        <div class="box">
+          <ul>
+            <li class="depth1">
+              <a href="./main.html" class="depth1_a">
+                <span class="tpl-slot" data-property-name></span>
+              </a>
+              <!-- 원본 소개 메뉴에는 서브가 없다. 우리는 오시는길이 별도 페이지라 붙인다. -->
+              <ul class="depth_box">
+                <li><a href="./main.html">펜션소개</a></li>
+                <li><a href="./directions.html">오시는길</a></li>
+              </ul>
+            </li>
+
+            <li class="depth1">
+              <a href="./layout-map.html" class="depth1_a" data-rooms-link><span>객실보기</span></a>
+              <ul class="depth_box" data-rooms-submenu>
+                <li><a href="./layout-map.html" data-menu-id="layout-map">미리보기</a></li>
+              </ul>
+            </li>
+
+            <li class="depth1" data-special-menu>
+              <a href="./facility.html" class="depth1_a"><span>특별함</span></a>
+              <ul class="depth_box" data-special-submenu></ul>
+            </li>
+
+            <li class="depth1" data-travel-menu>
+              <a href="./nearby-attractions.html" class="depth1_a">
+                <!-- 여행 메뉴명 -->
+                <span class="tpl-slot" data-travel-label>여행지</span>
+              </a>
+              <ul class="depth_box">
+                <li>
+                  <a href="./nearby-attractions.html" data-menu-id="nearby-attractions">
+                    여행지
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="depth1">
+              <a href="#!" class="depth1_a" target="_blank" data-booking-link>
+                <span>예약하기</span>
+              </a>
+              <ul class="depth_box"></ul>
+            </li>
+
+            <li class="depth1">
+              <a href="./reservation.html" class="depth1_a"><span>이용안내</span></a>
+              <ul class="depth_box"></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 패널 좌하단 고정 정보. 원본은 펜션명/문의/주소 3줄이다. -->
+      <div class="aside_btm">
+        <p>
+          펜션명 :
+          <span class="tpl-slot" data-property-name></span>
+        </p>
+        <!-- prettier-ignore -->
+        <p data-aside-phone-wrap>문의 : <a class="tpl-slot" href="tel:" data-footer-phone-link><span data-footer-phone></span></a></p>
+        <p>
+          주소 :
+          <span class="tpl-slot" data-footer-address></span>
+        </p>
+      </div>
+    </div>
+    <div class="aside_bg"></div>
+  </div>
+  <!--// aside -->
+</header>

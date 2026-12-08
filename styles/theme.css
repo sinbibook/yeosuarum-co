@@ -1,0 +1,32 @@
+@charset "UTF-8";
+/* Theme CSS — t-template-K (정본 hillstay.kr / 대조 milagro.kr)
+   ⚠️ 백오피스(js/preview-handler.js)가 덮어쓰는 토큰은 아래 5개뿐이다.
+      다른 이름을 추가해도 업주가 바꿀 수 없다. */
+
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap');
+
+:root {
+  /* ⚠️ **이 템플릿에서는 쓰지 않는다.** 다른 템플릿에서 `--color-primary` 는 연한 배경 톤
+     (I/G `#f5f5f5` · L `#dbdbdb`)이라 강조색으로 쓰면 의미가 어긋난다.
+     K 의 강조는 전부 `--color-secondary` 로 몰았다.
+     백오피스가 토큰 5개 세트를 전제하므로 선언만 남긴다. */
+  --color-primary: #97b8c2;
+
+  /* 브랜드 포인트 — 이 템플릿의 **유일한 강조색**이다 (11곳)
+     스크롤바 드래그 / 객실 카드 호버 오버레이 3 / `.about_txt em` /
+     표 상단선 / 예약 버튼 3 / 영문 눈썹 라벨 2 (`.title_box p` · `.footer .ft_info dt`)
+     ⚠️ 표 상단선과 예약 버튼은 **두 원본이 서로 다른 유일한 자리**다
+        (hillstay `#7096a2` / milagro 표 `#f89725` · 버튼 `#f18e31`).
+        정본(hillstay)을 따라 이 토큰에 묶었다. */
+  --color-secondary: #7096a2;
+
+  /* 한글 제목 — 원본 최다 사용(12곳). `.title_box h3` / `.about_sld_txt` / dt 류 */
+  --font-ko-main: 'Gowun Batang', serif;
+
+  /* 한글 본문 — reset.css 전역 기본 서체 */
+  --font-ko-sub: 'Noto Sans KR';
+
+  /* 영문 눈썹·라벨 — `.title_box p` / `.bnr_list h5 span` / `.txt_move2` */
+  --font-en-main: 'Montserrat';
+}
